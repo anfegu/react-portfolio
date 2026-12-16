@@ -290,3 +290,68 @@
     opacity: 1;
   }
 }
+
+@media (max-width: 480px) {
+  #home .intro-content { table-layout: fixed; }
+  #home .intro-title { font-size: 8vw; }
+  #home .sign { font-size: 17vw; }
+  #home .intro-subtitle {
+    font-size: 5vw;
+    min-height: 3em;
+    text-wrap: balance;
+  }
+}
+
+.security-review {
+  button { background: transparent; border: 0; color: inherit; }
+  .review-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    color: #daeeee;
+    font-size: 1rem;
+    padding: .55rem;
+    text-wrap: balance;
+    line-height: 1.35;
+    svg { color: #fff88e; font-size: 1.18rem; flex-shrink: 0; }
+    &:hover, &:focus-visible { color: #fff88e; }
+  }
+  dialog {
+    margin: auto;
+    width: min(92vw, 37rem);
+    max-height: 90dvh;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid #396571;
+    border-radius: 1rem;
+    background: #08191e url("../assets/images/intro-bg.jpg") center / cover;
+    color: #d8e4e8;
+    text-align: left;
+    &::backdrop { background: #04131ccd; backdrop-filter: blur(5px); }
+    h2 { color: white; font-size: 1.45rem; margin: 0 2rem 1rem 0; text-wrap: balance; }
+    p { line-height: 1.6; }
+  }
+  .review-close { position: absolute; top: .7rem; right: .7rem; font-size: 1.45rem; }
+  dialog p { margin: 0; line-height: 1.45; }
+  .review-path, .review-controls {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .92rem;
+  }
+  .review-path {
+    border-bottom: 1px solid #ffffff35;
+    margin-bottom: 1rem;
+    button { padding: .5rem .1rem; border-bottom: 2px solid transparent; }
+    button[aria-pressed="true"] { color: #fff88e; border-color: currentColor; }
+  }
+  .review-example h3 { font-size: 1.13rem; line-height: 1.4; color: #fff; }
+  .review-controls {
+    margin-top: .65rem;
+    button { width: 40px; height: 40px; font-size: 1.2rem; color: #fff88e; }
+    button:last-child { margin-left: auto; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .review-example { animation: reveal-review .3s ease-out; }
+    @keyframes reveal-review { from { opacity: 0; transform: translateY(4px); } }
+  }
+}

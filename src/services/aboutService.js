@@ -53,50 +53,93 @@ export const getLevelWeight = {
   6: 100
 };
 
-// Here goes the list of skills, weighted by years of experience and level rating of each one.
 export const skillsData = [
-    { id: "Rust_skill", content: "Rust", type: "System Programming Language", years: 4, level: 5, description:"Features and APIs with async frameworks, developed with a focus on memory safety, ownership, & robust error handling"},
-    { id: "JavaScript_skill", content: "JavaScript", type: "Scripting Language", years: 8, level: 5, description:"Build interactive web applications harnessing the versatility of scripting for enhanced user & dev experiences"},
-    { id: "React_skill", content: "React", type: "Frontend JS Library/Framework", years: 6, level: 5, description:"Streamlined complex UIs & native-looking mobile apps with React's efficient, functional component-based approach"},
-    { id: "TypeScript_skill", content: "TypeScript", type: "Programming Language", years: 3, level: 3, description:"Ensured code quality and maintainability with TypeScript's optional static typing"},
-    { id: "HTML5_skill", content: "HTML5", type: "Markup Language", years: 7, level: 4 , description:"Mastered web page structure and styling, bringing designs to life with modern standards"},
-    { id: "CSS3_skill", content: "CSS3", type: "Style Sheet Language", years: 7, level: 4, description:"Mastered web page structure and styling, bringing designs to life with modern standards"},
-    { id: "node_skill", content: "NodeJS", type: "JS Runtime Environment", years: 5, level: 4, description:"Empowered full-stack development, seamlessly bridging frontend and backend with JavaScript"},
-    { id: "Express_skill", content: "ExpressJS", type: "JS Backend Framework", years: 5, level: 4, description:"Empowered full-stack development, seamlessly bridging frontend and backend with JavaScript"},
-    { id: "SQL_skill", content: "SQL", type: "Database Query Language", years: 10, level: 6, description:"Navigated both relational and non-relational data realms, ensuring efficient data storage and retrieval"},
-    { id: "mongo_skill", content: "MongoDB", type: "NoSQL Database", years: 4, level: 4, description:"Navigated both relational and non-relational data realms, ensuring efficient data storage and retrieval"},
-    { id: "Blockchain_skill", content: "Blockchain", type: "Distributed Ledger Technology", years: 4, level: 6, description:"Navigated the decentralized world, crafting solutions that leverage transparency, security and immutability"},
-    { id: "Solidity_skill", content: "Solidity", type: "Programming language", years: 3, level: 4, description:"Unlocked blockchain potential, crafting smart contracts and dApps that interact with decentralized networks"},
-    { id: "Web3_skill", content: "Web3", type: "Blockchain Web Tech API", years: 4, level: 4, description:"Unlocked blockchain potential, crafting smart contracts and dApps that interact with decentralized networks"},
-    { id: "Ethereum_skill", content: "Ethereum", type: "Blockchain Platform", years: 4, level: 3, description:"Explored leading blockchain platforms, understanding their strengths and trade-offs for various use cases"},
-    { id: "Solana_skill", content: "Solana", type: "Blockchain Platform", years: 3, level: 4, description:"Explored leading blockchain platforms, understanding their strengths and trade-offs for various use cases"},
-    { id: "Git_skill", content: "Git", type: "Version Control", years: 8, level: 4, description:"Collaborated effectively and managed dependencies, ensuring smooth project development and version control"},
-    { id: "NPM_skill", content: "NPM", type: "Package Manager", years: 8, level: 5, description:"Collaborated effectively and managed dependencies, ensuring smooth project development and version control"},
-    { id: "Webpack_skill", content: "Webpack", type: "Module Bundler", years: 6, level: 4, description:"Conquered complex module bundling, optimizing JavaScript applications for performance"},
-    { id: "IPFS_skill", content: "IPFS", type: "Distributed File System", years: 3, level: 4, description:"Championed decentralized storage, building applications that leverage its censorship resistance and distribution"},
-    { id: "Flutter_skill", content: "Flutter", type: "UI SDK", years: 2, level: 2, description:"Expanded reach across platforms, creating native-looking mobile apps with Dart proficiency"},
-    { id: "Docker_skill", content: "Docker", type: "Deployment", years: 5, level: 3, description:"Streamlined deployments, packaging applications for consistent and portable environments"},
+  { id: "Rust_skill", content: "Rust", related: "Tokio · Axum · Serde · Diesel · Rocket · Hyper", type: "System Programming Language", years: 4, level: 5, description: "I use Rust to schedule and reconcile payments and to process data in parallel."},
+  { id: "node_skill", related: "NestJS · REST · GraphQL", content: "NodeJS", type: "JS Runtime Environment", years: 8, level: 4, description: "I connect onboarding, identity checks and payment providers through backend services."},
+  { id: "TypeScript_skill", content: "TypeScript", related: "Node.js · React", type: "Programming Language", years: 6, level: 3, description: "I use TypeScript on both sides of the API, from form validation to payment requests."},
+  { id: "Express_skill", content: "ExpressJS", related: "REST · JWT", type: "JS Backend Framework", years: 8, level: 4, description: "I build APIs for authentication and session management across web and mobile apps."},
+  { id: "services", content: "Services", es: "Servicios", related: "Python · FastAPI · Apache Kafka · Amazon SQS", years: 3 },
+  { id: "SQL_skill", content: "SQL", related: "PostgreSQL · MySQL", type: "Database Query Language", years: 10, level: 6, description: "I work on schema design, indexing and queries for transaction histories."},
+  { id: "mongo_skill", content: "MongoDB", related: "DynamoDB · Cosmos DB · Redis", type: "NoSQL Database", years: 5, level: 4, description:"Navigated both relational and non-relational data realms, ensuring efficient data storage and retrieval"},
+  { id: "integrations", content: "Integrations", es: "Integraciones", related: "Stripe · Plaid · Spinwheel · Finix · Twilio", years: 3},
+  { id: "aws", content: "AWS", related: "Lambda · API Gateway · S3 · RDS · CloudFront · Cognito", years: 6 },
+  { id: "Docker_skill", content: "Docker", related: "Terraform · Kubernetes", type: "Deployment", years: 5, level: 3, description:"Streamlined deployments, packaging applications for consistent and portable environments"},
+  { id: "monitoring", content: "Monitoring & tests", es: "Monitoreo y pruebas", related: "OpenTelemetry · Jest · Jasmine · Karma · Selenium", years: 3 },
+  { id: "Git_skill", content: "Git", related: "GitLab CI/CD", type: "Version Control", years: 9, level: 4, description:"Collaborated effectively and managed dependencies, ensuring smooth project development and version control"},
+  { id: "React_skill", content: "React", related: "Next.js · Material UI", type: "Frontend JS Library/Framework", years: 6, level: 5, description: "I build onboarding flows and admin screens that help teams track payment issues."},
+  { id: "JavaScript_skill", content: "JavaScript", related: "Angular", type: "Scripting Language", years: 10, level: 5, description:"Build interactive web applications harnessing the versatility of scripting for enhanced user & dev experiences",
+    tools: [
+      { name: "npm", years: 8, level: 5 },
+      { name: "Webpack", years: 6, level: 4 },
+    ],
+  },
+  { id: "HTML5_skill", content: "HTML5", type: "Markup Language", years: 10, level: 4 , description:"Mastered web page structure and styling, bringing designs to life with modern standards"},
+  { id: "CSS3_skill", content: "CSS3", type: "Style Sheet Language", years: 10, level: 4, description:"Mastered web page structure and styling, bringing designs to life with modern standards"},
+  { id: "Flutter_skill", content: "Flutter", type: "UI SDK", years: 3, level: 2, description:"Expanded reach across platforms, creating native-looking mobile apps with Dart proficiency"},
+  { id: "Blockchain_skill", content: "Blockchain", related: "Polygon · Optimism · ERC-1155 · USDC · Chainlink CRE · World ID", type: "Distributed Ledger Technology", years: 5, level: 6, description: "I used Chainlink CRE to verify balances across four test networks for Simon Stakes.",
+    tools: [
+      { name: "Solidity", years: 3, level: 4 },
+      { name: "Web3", years: 4, level: 4 },
+      { name: "Ethereum", years: 4, level: 3 },
+      { name: "Solana", years: 3, level: 4 },
+      { name: "IPFS", years: 3, level: 4 },
+    ],
+  },
+].map(skill => {
+  if (!skill.tools) return skill;
+  const names = skill.tools.map(tool => tool.name);
+  return { ...skill, related: [...names, skill.related].join(" · ") };
+});
 
- ];
- 
-// Here goes the about me data split in paragraphs
- export const aboutMeData = [
-    {
-      id: "first-p-about",
-      content:
-        "As a software analyst and developer with over a decade of seasoned experience, I specialize in architecting and developing high-performance IT solutions across various programming languages and frameworks. My expertise includes seamless systems integration, covering both client-side and server-side aspects. Throughout the years, I've refined my skills to deliver robust and efficient software solutions that adapt to the ever-evolving needs of the digital landscape."
-    },
-    {
-      id: "second-p-about",
-      content:
-        "In the field of technology solutions, I enjoy contributing to innovative projects, especially within the dynamic domain of blockchain technology. Working collaboratively, I focus on system optimization, designing scalable architectures, and steering the development of cutting-edge applications. My commitment is to push boundaries and align solutions with the latest technological trends."
-    },
-    {
-      id: "third-p-about",
-      content:
-        "I possess a versatile skill set for holistic app development. I've gained insights into creating IT solutions, working with Rust, JavaScript, and building scalable APIs. I aim for excellence and stay updated in the tech world."
-    }
- ];
+export const aboutMeData = [
+  {
+    id: "profile",
+    en: "I’m Andrés Gutiérrez, a senior full-stack engineer with a focus on backend systems. I’ve spent over a decade building software. I’m especially drawn to problems that take me from what a user sees on screen to what actually happened in a service, a database or the cloud.",
+    es: "Soy Andrés Gutiérrez, ingeniero full stack sénior con especialidad en backend. Llevo más de una década desarrollando software. Me gustan especialmente esos problemas que empiezan con algo que alguien vio en pantalla y terminan llevándome a revisar una API, una consulta o la configuración de un servicio en la nube.",
+  },
+  {
+    id: "banking",
+    en: "I spent nearly nine years at Grupo Bancolombia connecting core banking systems to mobile apps, web banking and ATMs. That experience still shapes how I build fintech products. If a customer sees a charge twice, the team needs to be able to trace both entries and explain exactly what happened.",
+    es: "Pasé casi nueve años en Grupo Bancolombia conectando el sistema central del banco con la banca web, la aplicación móvil y los cajeros. De ahí me quedó una costumbre que aplico en fintech. Si un cliente ve dos cobros, el equipo tiene que poder reconstruir el recorrido de ambos y explicarle qué pasó.",
+  },
+  {
+    id: "human-review",
+    en: "At Revelo and Micro1, I reviewed code written by AI and documented how to reproduce failures. One question I bring to every review is what the model assumed about the rest of the system. Who checks permissions? What happens to a file if the connection drops halfway through an upload?",
+    es: "En Revelo y Micro1 evalué código generado por IA y documenté cómo reproducir los fallos que encontraba. Al revisar ese código me interesa mucho lo que el modelo dio por hecho. ¿Quién comprueba los permisos? ¿Qué pasa con un archivo si se corta la conexión a mitad de la carga?",
+  },
+  {
+    id: "simon-stakes",
+    en: "I built a version of Simon where your wallet changes how you score. You repeat a sequence of colors, and Chainlink CRE checks your balances across four test networks to calculate your score multiplier.",
+    es: "Creé una versión de Simon en la que tu billetera influye en el marcador. Tú repites una secuencia de colores y Chainlink CRE consulta tus saldos en cuatro redes de prueba para calcular el multiplicador de puntos.",
+    url: "https://chain.link/hackathon/winners/simon-stakes-world-miniapp",
+    link: { en: "Simon Stakes on Chainlink", es: "Ver Simon Stakes en Chainlink" },
+  },
+  {
+    id: "rust",
+    en: "I’ve worked with Rust for over four years. At Turing, I used it to process images in parallel, making the service 40% faster without increasing infrastructure costs. At IDLINK / Celerik, I built a prototype that validated supply chain records with Axum and used Tokio to save them to Cosmos DB.",
+    es: "Llevo más de cuatro años trabajando con Rust. En Turing lo usé para procesar imágenes en paralelo y logré que el procesamiento fuera un 40 % más rápido sin aumentar los costos de infraestructura. En IDLINK / Celerik desarrollé un prototipo que validaba datos de la cadena de suministro con Axum y los guardaba en Cosmos DB con Tokio.",
+  },
+  {
+    id: "reliability",
+    en: "At ID Link / Returned.com, I rebuilt the notification system so failed deliveries could be retried safely. Changes to the backend and release process reduced production deployment failures by 30%.",
+    es: "En ID Link / Returned.com rediseñé el sistema de notificaciones para que pudiera reintentar los envíos fallidos. Con los cambios en el backend y en el proceso de despliegue redujimos un 30 % los fallos al pasar a producción.",
+  },
+  {
+    id: "engineering",
+    en: "After more than a decade of building software, I’ve learned that the hardest engineering decisions often come down to details that the code alone can’t reveal.",
+    es: "Después de más de una década desarrollando software, he aprendido que las decisiones más difíciles de ingeniería suelen estar en los detalles que el código por sí solo no revela.",
+  },
+  {
+    id: "architecture",
+    en: "My experience in banking, fintech, distributed systems and AI model evaluation lets me approach a project from several perspectives. I can understand its architecture, challenge the technical decisions behind it, identify security risks and work directly on the implementation, from infrastructure to user experience.",
+    es: "Mi experiencia en banca, fintech, sistemas distribuidos y evaluación de modelos de IA me permite abordar un proyecto desde distintas perspectivas. Puedo comprender su arquitectura, cuestionar sus decisiones técnicas, identificar riesgos de seguridad y trabajar directamente en su implementación, desde la infraestructura hasta la experiencia del usuario.",
+  },
+  {
+    id: "integration",
+    en: "I’m especially interested in bringing that experience to AI-assisted development, where human judgment, technical accountability and a deep understanding of systems matter even more.",
+    es: "Me interesa especialmente llevar esa experiencia al desarrollo asistido por IA, donde el criterio humano, la responsabilidad técnica y el conocimiento profundo de los sistemas adquieren todavía más importancia.",
+  },
+];
 
  // Here goes the tech icons 
  export const techIcons = {

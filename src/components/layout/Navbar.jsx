@@ -1,3 +1,4 @@
+import { T, LanguageSelector } from "../../context/Translation";
 import React, { useState, useEffect, useRef } from "react";
 import Sparkles from "../common/Sparkle";
 import Boop from "../common/Boop";
@@ -153,34 +154,35 @@ export const Navbar = () => {
                 translate="no"
                 href="#home"
               >
-                Home
+                <T>Home</T>
               </a>
             </li>
             <li className="nav-item">
               <a
                 className="nav-link js-scroll"
                 href="#about"
-                onClick={document.documentElement.lang === 'en' ? handleSmoothScroll: null}
+                onClick={handleSmoothScroll}
               >
-                About
+                <T>About</T>
               </a>
             </li>
             <li className="nav-item">
               <a
                 className="nav-link js-scroll"
                 href="#work"
-                onClick={document.documentElement.lang === 'en' ? handleSmoothScroll: null}
+                onClick={handleSmoothScroll}
               >
-                Work
+                <T>Work</T>
               </a>
             </li>
             <li className="nav-item">
               <a className="nav-link js-scroll" 
                  href="#contact"
               >
-                Contact
+                <T>Contact</T>
               </a>
             </li>
+            <li className="nav-item align-self-center"><LanguageSelector /></li>
           </ul>
         </div>
       </div>

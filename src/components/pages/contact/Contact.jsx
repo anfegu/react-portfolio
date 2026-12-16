@@ -1,3 +1,4 @@
+import { T, useText } from "../../../context/Translation";
 import React, { useState} from "react";
 // external services
 import emailjs from 'emailjs-com';
@@ -15,6 +16,11 @@ export const Contact = () => {
     message: "",
   });
 
+  const sending = useText("Sending...");
+  const failed = useText("Error sending email, please try again later.");
+  const thanks = useText("Received! Thanks");
+  const reply = useText("I'll contact you soon!");
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -30,8 +36,8 @@ export const Contact = () => {
       const promise = () => new Promise((resolve) => setTimeout(() => resolve({ name: formData.name, email: formData.email }), 1000));
 
       toast.promise(promise, {
-        loading: 'Sending...',
-        success: (data) => `Received! Thanks ${data.name}, I'll contact you soon! at ${data.email}`,
+        loading: sending,
+        success: (data) => `${thanks} ${data.name}, ${reply} ${data.email}`,
         error: 'Error',
       });
       setTimeout(() => {
@@ -40,7 +46,7 @@ export const Contact = () => {
       }, 5000);
       
     } catch (error) {
-      toast.error("Error sending email, please try again later.");
+      toast.error(failed);
       setTimeout(() => window.location.reload(), 2000);
     }
  
@@ -61,7 +67,7 @@ export const Contact = () => {
                
                   <div className="card-side side-back" >
                     <div className="title-box-2" style={{ textAlign: "left"}}>
-                      <h1 className="title-left" >Send A Message</h1>
+                      <h1 className="title-left" ><T>Send A Message</T></h1>
                     </div>
                     <div>
                       <form onSubmit={handleSubmit} className="contactForm">
@@ -74,7 +80,7 @@ export const Contact = () => {
                                 name="name"
                                 className="form-control"
                                 id="name"
-                                placeholder="Your Name"
+                                placeholder={useText("Your Name")}
                                 onChange={handleChange}
                                 required
                               />
@@ -90,7 +96,7 @@ export const Contact = () => {
                                 className="form-control"
                                 name="email"
                                 id="email"
-                                placeholder="Your Email"
+                                placeholder={useText("Your Email")}
                                 onChange={handleChange}
                                 required
                               />
@@ -106,7 +112,7 @@ export const Contact = () => {
                                 className="form-control"
                                 name="subject"
                                 id="subject"
-                                placeholder="Subject"
+                                placeholder={useText("Subject")}
                                 onChange={handleChange}
                                 required
                               />
@@ -123,7 +129,7 @@ export const Contact = () => {
                                 rows="5"
                                 style={{ overflowY: 'auto', resize: 'none'}}
                                 id="message"
-                                placeholder="Message"
+                                placeholder={useText("Message")}
                                 onChange={handleChange}
                                 required
                               ></textarea>
@@ -136,7 +142,7 @@ export const Contact = () => {
                               type="submit"
                               className="button button-a button-big button-rouded"
                             >
-                              Send Message
+                              <T>Send Message</T>
                             </button>
                             </fieldset>
                           </div>
@@ -144,21 +150,21 @@ export const Contact = () => {
                       </form>
                     </div>
                     <br/><span className="lead">
-                        I look forward to connecting with you. More information:
+                        <T>I look forward to connecting with you. More information:</T>
                     </span>
                     <Socials />
                   </div>
 
                   <div className="card-side side-front">
                     <div className="title-box-2">
-                      <h1 className="title-left ">Get in Touch</h1>
+                      <h1 className="title-left "><T>Get in Touch</T></h1>
                     </div>
                     <p style={{ textAlign: "center", fontSize:  "3vh"}} className="lead">
-                      Please feel free to reach out me to discuss projects, 
-                      collaboration opportunities, or any questions about a potential business partnership. 
+                      <T>Please feel free to reach out me to discuss projects,
+                      collaboration opportunities, or any questions about a potential business partnership.</T>
                     </p>
                     <p style={{ textAlign: "center", fontSize: "3vh", fontWeight: "bold"}}> 
-                      <i className="ion-android-hand"></i> Tap or hover here to send a message and get more details <i className="ion-android-open"></i>
+                      <i className="ion-android-hand"></i> <T>Tap or hover here to send a message and get more details</T> <i className="ion-android-open"></i>
                       <br/><i className="ion-android-hangout" style={{ fontSize: "12vh", color: "#068", opacity: 0.8, marginTop: "2vh"}}></i>
                     </p>
                   </div>  
@@ -173,7 +179,7 @@ export const Contact = () => {
           <div className="row">
             <div className="col-sm-12">
               <div className="copyright-box">
-                <p>&copy; 2024 Anfegu. All rights reserved on modifications made to the forked repository.</p>
+                <p>&copy; 2024 Anfegu. <T>All rights reserved on modifications made to the forked repository.</T></p>
               </div>
             </div>
           </div>

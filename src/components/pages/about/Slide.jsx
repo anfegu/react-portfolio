@@ -1,3 +1,4 @@
+import { T } from "../../../context/Translation";
 import React, { useState, useEffect, useRef } from 'react';
 import { skillsData, techIcons } from '../../../services';
 
@@ -79,7 +80,7 @@ function Slide() {
               {slide.description && (
                 <div className='slideDescStyle'>
                   <p className="card-text">
-                    {slide.description}
+                    <T>{slide.description}</T>
                   </p>
                 </div>
               )}

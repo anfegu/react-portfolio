@@ -634,22 +634,6 @@ ABOUT
   margin-left: 10px;
 }
 
-.skill-mf span {
-  color: #4e4e4e;
-}
-
-.skill-mf .progress {
-  background-color: #cde1f8;
-  margin: .5rem 0 1.2rem 0;
-  border-radius: 0;
-  height: .7rem;
-}
-
-.skill-mf .progress .progress-bar {
-  height: .7rem;
-  background-color: #04aec1;
-}
-
 .img-about {
   width: 100%;
   height: auto;
@@ -1019,36 +1003,6 @@ BUTTON
   color: #fff;
 }
 
-/* Experience Rating > About */
-
-.rating-level {
-  position: relative;
-  margin-bottom: 10px;
-  padding: 10px;
-  border: 0px solid #ccc;
-  border-radius: 5px;
-  box-shadow: 2px 5px 5px rgba(0.2, 0.5, 0.5, 0.3);
-  background: #cde1f8;
-}
-
-.rating-type {
-  display: flex;
-  justify-content: center;
-}
-.overlay-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: 5px;
-  background: #04aec1;
-  height: 100%;
-  transition: width 1s ease-in-out;
-}
-
-.rating-level.hovered .overlay-bar {
-  width: 100%;
-}
-
 /* slide component */
 
 .slideContainerStyle {
@@ -1232,4 +1186,58 @@ BUTTON
   max-width: none;
   flex: 0 0 calc(115% + (var(--slide-spacing) * 2));
   object-fit: cover;
+}
+
+.language-selector { position: relative; }
+.language-selector button {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem .75rem;
+  background: transparent;
+  border: 0;
+  border-radius: .5rem;
+  font-size: .9rem;
+  transition: background-color .16s;
+}
+.language-trigger {
+  color: white;
+  font-weight: 600;
+  letter-spacing: .04em;
+  min-height: 42px;
+}
+.navbar-reduce .language-trigger { color: #068; }
+.language-trigger:hover, .language-trigger[aria-expanded="true"] {
+  background-color: rgba(0, 153, 187, .16);
+}
+.language-options {
+  position: absolute;
+  top: calc(100% + .5rem);
+  right: 0;
+  z-index: 2;
+  width: 11rem;
+  max-height: min(26rem, 55dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .35rem;
+  border-radius: .85rem;
+  background: white;
+  box-shadow: 0 10px 34px #001a3030;
+}
+.language-options button {
+  width: 100%;
+  justify-content: space-between;
+  color: #253945;
+}
+.language-options button:hover { background: #f2f7f9; }
+.language-options button[aria-pressed="true"] {
+  background: #e1f5fa;
+  color: #068;
+  font-weight: 600;
+}
+@media (max-width: 991px) {
+  .language-options {
+    right: calc(50% - 5.5rem);
+    max-height: min(38dvh, 20rem);
+  }
 }
